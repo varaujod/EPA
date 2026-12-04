@@ -20,7 +20,7 @@ body{
     top: 0;
     left: 0;
     background-color: black;    
-    background-image: url('fundo-iniciar.jpg');
+    background-image: url('../fundo-iniciar.jpg');
     background-size: 100% 100%;
     display: flex;
     justify-content: center;
