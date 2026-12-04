@@ -64,5 +64,54 @@
     
     </section>
 
+    <!-- Biblioteca do Supabase via CDN (não precisa instalar nada) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+    // 1. Cole aqui os dados copiados do painel do Supabase
+    const SUPABASE_URL = 'SUA_PROJECT_URL_AQUI';
+    const SUPABASE_KEY = 'SUA_ANON_PUBLIC_KEY_AQUI';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // 2. Função para salvar um novo campeão
+    async function salvarCampeao(nomeJogador, pontos = 0) {
+    const { data, error } = await db
+      .from('campeoes')
+      .insert([{ nome: nomeJogador, pontuacao: pontos }]);
+
+    if (error) {
+      console.error('Erro ao salvar:', error);
+    } else {
+      carregarCampeoes(); // Atualiza a lista na tela após salvar
+    }
+  }
+
+  // 3. Função para buscar e exibir os campeões na tela
+  async function carregarCampeoes() {
+    const { data, error } = await db
+      .from('campeoes')
+      .select('*')
+      .order('created_at', { ascending: false }) // Mais recentes primeiro (ou use 'pontuacao' com ascending: false)
+      .limit(10);
+
+    if (error) {
+      console.error('Erro ao buscar:', error);
+      return;
+    }
+
+    // Exemplo: exibe dentro de uma <ul id="lista-campeoes"></ul> no seu HTML
+    const lista = document.getElementById('lista-campeoes');
+    lista.innerHTML = '';
+
+    data.forEach((campeao, index) => {
+      const item = document.createElement('li');
+      item.textContent = `${index + 1}º - ${campeao.nome}`;
+      lista.appendChild(item);
+    });
+  }
+
+  // Carrega a lista assim que a página final.html abrir
+  carregarCampeoes();
+</script>
 </body>
 </html>
